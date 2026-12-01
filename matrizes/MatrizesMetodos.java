@@ -9,7 +9,7 @@ C) calcular e retornar a soma dos termos do array;
 */
 import java.util.Scanner;
 
-public class Main
+public class MatrizesMetodos
 {
 	public static void main(String[] args) {
 	    Scanner in = new Scanner(System.in);

@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 /*
 Faça um programa que gere uma matriz 10 × 10 representando o mapa de um jogo, 
@@ -21,7 +22,15 @@ o Se o ponto de fim (3) está em alguma das posições adjacentes.
 
 class ColisaoProximidade {
     public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
         int[][] mapa = gerarMapa();
+        mostrarMapa(mapa);
+
+        int x = entradaUsuario(in, "linha x");
+        int y = entradaUsuario(in, "coluna y");
+
+
+        
     }
 
     static int[][] gerarMapa() {
@@ -52,5 +61,36 @@ class ColisaoProximidade {
         mapa[fimX][fimY] = 3;
 
         return mapa;
+    }
+
+    static void mostrarMapa(int[][] mapa) {
+        for(int i = 0; i < mapa.length; i++) {
+            for(int j = 0; j < mapa[i].length; j++) {
+                System.out.print("[" + mapa[i][j] + "]");
+            }
+            System.out.println(" ");
+        }
+    }
+
+    static int entradaUsuario(Scanner in, String texto) {
+        while(true) {
+            System.out.println(texto + "entre 0 e 9");
+            if(in.nextInt() < 0 || in.nextInt() > 9) {
+                return in.nextInt();
+            } else {
+                in.next();
+            }
+            System.out.println("Valor inválido");
+        }
+    }
+
+    static void verificaPosicao(int[][] mapa, int x, int y) {
+        int celulaAtual = mapa[x][y];
+
+        if(celulaAtual == 1) {
+            System.out.println("explodiu");
+        } if (celulaAtual == 0) {
+            
+        }
     }
 }
